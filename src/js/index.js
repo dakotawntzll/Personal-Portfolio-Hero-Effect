@@ -1,76 +1,20 @@
-import { allowedCharacters } from "./allowedCharacters.js"	
+const stack = document.getElementById("stack");
+const mouseHole = document.getElementById("mouseHole");
 
-const textStackElement = document.querySelector(".text-stack")
-const textLayerElement = document.querySelector(".text-layer")
-const textInputElement = document.querySelector("#effect-input")
-const editableStackElement = document.querySelector("#effect-input")
+function updateMouseHole(e) {
+  const rect = stack.getBoundingClientRect();
+  const x = (e.clientX - rect.left) / rect.width;
+  const y = (e.clientY - rect.top) / rect.height;
 
-let firstInput = true
+  const cx = Math.min(1, Math.max(0, x));
+  const cy = Math.min(1, Math.max(0, y));
 
-function updateLabel() {
-	let rawText = textInputElement.value
-	rawText = limitLines(rawText)
-	const textValue = sanitizeText(rawText)
-	textInputElement.value = textValue
-
-	let displayText = textValue
-	if (displayText.endsWith("\n")) {
-		displayText += "\u00A0"
-	}
-	
-	const cssLabel = displayText.toUpperCase().replace(/\n/g, "\\A ")
-	textStackElement.style.setProperty("--label", `"${cssLabel}"`)
-	textLayerElement.textContent = displayText
+  mouseHole.setAttribute("cx", cx.toFixed(4));
+  mouseHole.setAttribute("cy", cy.toFixed(4));
 }
 
-
-function sanitizeText(inputText) {
-	
-	let filteredText = ""
-	
-	for (const char of inputText) {
-		if (char === "\n" || allowedCharacters.includes(char)) {
-			filteredText += char
-		}
-	}
-
-	if (filteredText === "") {
-		return filteredText = " "
-	}
-
-	if (filteredText.length > 1 && filteredText[0] === " ") {
-		return filteredText = filteredText.slice(1)
-	}
-
-	return filteredText
-}
-
-function limitLines(inputText) {
-	const lines = inputText.split("\n")	
-	return lines.slice(0, 3).join("\n")
-}
-
-document.addEventListener("DOMContentLoaded", function() {
-	updateLabel();
-})
-
-textInputElement.addEventListener("input", updateLabel)
-
-editableStackElement.addEventListener("mousedown", function (event) {
-	if (textInputElement.value === " ") {
-		event.preventDefault()
-		textInputElement.focus()
-		textInputElement.setSelectionRange(1, 1)
-	}
-	if (firstInput) {
-		event.preventDefault()
-		textInputElement.focus()
-		textInputElement.setSelectionRange(1, 1)
-		textInputElement.value = ""
-		firstInput = false
-		updateLabel()
-	}
-})
-
+stack.addEventListener("pointermove", updateMouseHole);
+stack.addEventListener("pointerdown", updateMouseHole);
+stack.addEventListener("pointerenter", updateMouseHole);
 
 
