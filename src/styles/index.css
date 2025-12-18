@@ -10,7 +10,7 @@
 	font: inherit;
 }
 
-html{
+html {
 	scrollbar-gutter: stable both-edges;
 	background: #0b0b0f;
 }
@@ -19,51 +19,52 @@ body {
 	min-height: 100vh;
 }
 
-main{
+main {
 	min-height: 100vh;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 }
 
-.hero { 
-	width: min(1100px, 100%); 
+.hero {
+	width: min(1100px, 100%);
 }
 
 .stack {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
+	position: relative;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
 }
 
-.layer { 
-	position: absolute; 
-	inset: 0; 
+.layer {
+	position: absolute;
+	inset: 0;
+	width: 100%;
 }
 
-.layer-back { 
-	background: #1ee56a; 
+.layer-back {
+	background: #00ff62;
 }
 
 .layer-front {
-  background: #e51e3a;
+	background: #000000;
 
-  /* SVG mask */
-  -webkit-mask-image: url(#revealMask);
-  mask-image: url(#revealMask);
+	/* SVG mask */
+	-webkit-mask-image: url(#revealMask);
+	mask-image: url(#revealMask);
 
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
 
-  /* These help in some engines */
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
+	/* These help in some engines */
+	-webkit-mask-size: 100% 100%;
+	mask-size: 100% 100%;
 }
 
 .defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
 }
